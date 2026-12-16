@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Flyer GHN · A5 recto verso · print-ready</title>
+<style>
+  /* A5 148×210, fond perdu 3 mm via @page bleed (script : size 148×210 + bleed 3mm).
+     Fond étendu dans le débord via @page background. Zone de sécurité 10 mm. */
+  @page { size: 148mm 210mm; margin: 0; bleed: 3mm; background: #FFFFFF; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 148mm; font-family: Arial, Helvetica, sans-serif; }
+  .page { position: relative; width: 148mm; height: 210mm; overflow: hidden; }
+  .safe { position: absolute; left: 10mm; right: 10mm; top: 10mm; bottom: 10mm; }
+
+  /* ====== RECTO : logo + QR ====== */
+  .recto { background: #081729; }
+  .recto .halo { position: absolute; left: 0; top: 0; right: 0; height: 100%;
+    background: radial-gradient(ellipse 120mm 90mm at 50% 30%, #12335C 0%, #081729 70%); }
+  .recto .logo { position: absolute; left: 50%; top: 38mm; transform: translateX(-50%); width: 72mm; border-radius: 50%; }
+  .recto .club { position: absolute; left: 0; right: 0; top: 118mm; text-align: center; color: #FFFFFF; }
+  .recto .club b { font-size: 20pt; letter-spacing: .05em; }
+  .recto .club span { display: block; margin-top: 2.5mm; color: #9FC0E8; font-size: 10.5pt; letter-spacing: .12em; }
+  .recto .strip { position: absolute; left: 0; top: 141mm; right: 0; height: 2.5mm; background: #E4032E; }
+  .recto .qr { position: absolute; left: 50%; top: 152mm; transform: translateX(-50%); width: 40mm; height: 40mm;
+    background: #FFFFFF; border-radius: 2.5mm; padding: 3mm; }
+  .recto .qr img { width: 34mm; height: 34mm; }
+  .recto .cta { position: absolute; left: 0; right: 0; top: 197mm; text-align: center; color: #FFFFFF; font-size: 9.5pt; }
+  .recto .cta b { color: #FFD75E; }
+
+  /* ====== VERSO : présentation complète (flux normal, pas de chevauchement) ====== */
+  .verso { background: #FFFFFF; }
+  .verso .head { height: 22mm; background: #081729; position: relative; }
+  .verso .head img { position: absolute; left: 10mm; top: 3mm; width: 16mm; border-radius: 50%; }
+  .verso .head .t { position: absolute; left: 30mm; top: 5mm; color: #FFFFFF; }
+  .verso .head .t b { font-size: 13pt; }
+  .verso .head .t span { display: block; margin-top: 1mm; color: #9FC0E8; font-size: 8pt; letter-spacing: .1em; }
+  .verso .strip { height: 2mm; background: #E4032E; }
+
+  .verso h2 { color: #081729; font-size: 10pt; margin-bottom: 1.2mm; }
+  .verso h2 em { color: #1B62C4; font-style: normal; }
+
+  .verso .inner { padding: 3.5mm 10mm 0; }
+  .verso .pitch { color: #081729; font-size: 9pt; line-height: 1.35; }
+  .verso .pitch b { color: #1B62C4; }
+
+  .verso .facts { display: flex; gap: 2.5mm; margin-top: 3mm; }
+  .verso .fact { flex: 1; background: #F1F4F8; border-top: 1.2mm solid #1B62C4; border-radius: 1.5mm;
+    padding: 2mm 1.5mm; text-align: center; }
+  .verso .fact b { display: block; color: #081729; font-size: 10.5pt; }
+  .verso .fact span { color: #1B62C4; font-size: 6.5pt; letter-spacing: .05em; }
+
+  .verso .story { margin-top: 3mm; }
+  .verso .story p { color: #3D4A5C; font-size: 8pt; line-height: 1.4; }
+
+  .verso .forms { margin-top: 3mm; }
+  .verso .forms .grid { display: flex; flex-wrap: wrap; gap: 1.8mm; }
+  .verso .formule { width: calc(50% - .9mm); background: #F1F4F8; border-radius: 1.5mm; padding: 1.8mm 2.2mm; }
+  .verso .formule b { color: #081729; font-size: 8pt; }
+  .verso .formule .niv { color: #E4032E; font-size: 6pt; letter-spacing: .06em; }
+  .verso .formule span { display: block; color: #3D4A5C; font-size: 6.5pt; line-height: 1.28; margin-top: .4mm; }
+
+  .verso .acces { margin-top: 3mm; background: #081729;
+    border-radius: 2mm; padding: 2.5mm 3.5mm; color: #DCE7F5; font-size: 7pt; line-height: 1.4; }
+  .verso .acces b { color: #FFD75E; }
+
+  .verso .rejoindre { margin-top: 3mm; }
+  .verso .steps { display: flex; gap: 2.5mm; }
+  .verso .step { flex: 1; border: .4mm solid #C9D4E4; border-radius: 1.5mm; padding: 2mm; }
+  .verso .step i { font-style: normal; display: inline-block; background: #1B62C4; color: #FFFFFF;
+    border-radius: 50%; width: 5mm; height: 5mm; line-height: 5mm; text-align: center; font-size: 8pt; margin-bottom: 1mm; }
+  .verso .step b { display: block; color: #081729; font-size: 7.5pt; }
+  .verso .step span { color: #3D4A5C; font-size: 6pt; line-height: 1.28; display: block; margin-top: .5mm; }
+
+  .verso .contact { margin-top: 2.5mm; border-top: .4mm solid #C9D4E4;
+    padding: 2mm 0 3mm; display: flex; justify-content: space-between; align-items: center; }
+  .verso .contact .c { color: #081729; font-size: 7.5pt; line-height: 1.4; }
+  .verso .contact .c b { font-size: 8.5pt; }
+  .verso .contact img { width: 16mm; height: 16mm; }
+</style>
+</head>
+<body>
+
+<!-- ================= RECTO ================= -->
+<div class="page recto">
+  <div class="halo"></div>
+  <img class="logo" src="assets/logo-ghn.png" alt="Logo GHN">
+  <div class="club"><b>GUYENNE HANDINAGES</b><span>NATATION HANDISPORT · BORDEAUX</span></div>
+  <div class="strip"></div>
+  <div class="qr"><img src="assets/qr-preinscription.png" alt="QR pré-inscription"></div>
+  <div class="cta">Flashez pour <b>vous pré-inscrire</b> · guyennehandinages.club</div>
+</div>
+
+<!-- ================= VERSO ================= -->
+<div class="page verso">
+  <div class="head">
+    <img src="assets/logo-ghn.png" alt="Logo GHN">
+    <div class="t"><b>Guyenne HandiNages</b><span>LE CLUB DE NATATION HANDISPORT DE BORDEAUX</span></div>
+  </div>
+  <div class="strip"></div>
+  <div class="inner">
+    <div class="pitch">Depuis 1967, le GHN accompagne les nageurs et nageuses en situation de handicap,
+      du loisir à la <b>compétition paralympique</b>, dans un cadre bienveillant et exigeant.
+      <b>Chacun trouve sa place dans l'eau.</b></div>
+
+    <div class="facts">
+      <div class="fact"><b>Depuis 1967</b><span>UN CLUB HISTORIQUE</span></div>
+      <div class="fact"><b>8</b><span>FORMULES ADAPTÉES</span></div>
+      <div class="fact"><b>4</b><span>PISCINES À BORDEAUX</span></div>
+      <div class="fact"><b>100%</b><span>HANDISPORT</span></div>
+    </div>
+
+    <div class="story">
+      <h2>Une histoire <em>bordelaise</em></h2>
+      <p>Né de l'ASPHA en 1967, devenu Handisport 33 en 1990, le club fait de sa section natation
+        le GHN en 2001. École de natation ouverte en 2014. Aujourd'hui, 55 licenciés encadrés par une équipe
+        de bénévoles et d'entraîneurs spécialisés.</p>
+    </div>
+
+    <div class="forms">
+      <h2>8 formules, <em>une place pour chacun</em></h2>
+      <div class="grid">
+        <div class="formule"><span class="niv">DÉCOUVERTE</span><b>Aqua Institut · Aisance aquatique</b>
+          <span>Mer 10h30-11h30 · Mérignac</span></div>
+        <div class="formule"><span class="niv">FAMILLE</span><b>Aqua Famille · 3-8 ans</b>
+          <span>Sam 13h-14h · Tissot</span></div>
+        <div class="formule"><span class="niv">APPRENTISSAGE</span><b>Aqua Débutant · Fondamentaux</b>
+          <span>Sam 9h-9h45 · Eysines</span></div>
+        <div class="formule"><span class="niv">PROGRÈS</span><b>Aqua Challenge · Sauv'nage</b>
+          <span>Sam matin</span></div>
+        <div class="formule"><span class="niv">LOISIRS</span><b>Aqua Loisirs · 1 ou 2 séances/sem</b>
+          <span>Sam 10h-11h · Lun et Ven soir</span></div>
+        <div class="formule"><span class="niv">COMPÉTITION</span><b>Aqua Compétition · 3 ou 4 entraînements/sem</b>
+          <span>Lun · Mar · Jeu · Ven · Jean Zay, Tissot, Mérignac</span></div>
+      </div>
+    </div>
+
+    <div class="acces"><b>100% handisport :</b> accès de plain-pied, rampes et fauteuils aquatiques dans nos
+      4 piscines partenaires (<b>Jean Zay</b> et <b>Tissot</b> à Bordeaux, <b>Stade nautique</b> à Mérignac,
+      <b>Domaine du Pinsan</b> à Eysines). Encadrants formés aux handicaps physiques, mentaux et sensoriels,
+      accompagnement individuel possible.</div>
+
+    <div class="rejoindre">
+      <h2>Rejoindre le club, <em>3 étapes</em></h2>
+      <div class="steps">
+        <div class="step"><i>1</i><b>Pré-inscription en ligne</b><span>Formulaire en 2 minutes, au recto du flyer.</span></div>
+        <div class="step"><i>2</i><b>Un coach vous rappelle</b><span>Sous 48h, pour évaluer le niveau et choisir la formule.</span></div>
+        <div class="step"><i>3</i><b>Inscription HelloAsso</b><span>Le lien de paiement arrive par mail. Simple et sécurisé.</span></div>
+      </div>
+    </div>
+
+    <div class="contact">
+      <div class="c"><b>Une question ? Contactez le secrétariat</b><br>
+        Peter Flandin, secrétaire · 06 01 73 01 26 · secretaire.ghnbordeaux@gmail.com</div>
+      <img src="assets/qr-preinscription.png" alt="QR pré-inscription">
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
