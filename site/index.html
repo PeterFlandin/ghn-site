@@ -318,9 +318,9 @@ img{max-width:100%;display:block}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.bubble{animation:none!important}}
 /* effets : bulles du hero et des sections, parallaxe photo, lien de menu actif, cascade des carrés, glissé du panneau */
 .bubbles{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.section .bubbles{z-index:-1}.hero>.bubbles{z-index:3;--rise:calc(100vh + 140px)}
+.section .bubbles{z-index:-1}.hero>.bubbles{z-index:3;--rise:calc(115vh + 200px)}
 .bubble{position:absolute;bottom:-44px;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.75),rgba(64,196,255,.42) 58%,rgba(21,166,241,0) 78%);border:1px solid rgba(182,227,250,.5);box-shadow:inset 0 0 8px rgba(255,255,255,.45),0 0 12px rgba(21,166,241,.28);animation:bubbleUp linear infinite}
-@keyframes bubbleUp{0%{transform:translateY(0) translateX(0) scale(1);opacity:0}12%{opacity:.95}85%{opacity:.65}100%{transform:translateY(calc(-1*var(--rise,135vh))) translateX(30px) scale(1.15);opacity:0}}
+@keyframes bubbleUp{0%{transform:translateY(0) translateX(0) scale(1);opacity:0}12%{opacity:.95}90%{opacity:.6}100%{transform:translateY(calc(-1*var(--rise,135vh))) translateX(30px) scale(1.15);opacity:0}}
 .hero-photo{transition:transform .12s linear;will-change:transform}
 /* effets 2 : entrée du titre, progression de lecture, retour en haut, vague */
 .hero-content>*{opacity:0;animation:heroIn .7s ease forwards}
@@ -670,9 +670,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
       if(sec.querySelector('.bubbles'))return;
       const layer=document.createElement('div');layer.className='bubbles';layer.setAttribute('aria-hidden','true');sec.prepend(layer);
       for(let i=0;i<18;i++){const b=document.createElement('span');b.className='bubble';const s=6+Math.random()*16;b.style.width=s+'px';b.style.height=s+'px';b.style.left=(2+Math.random()*96)+'%';b.style.animationDuration=(14+Math.random()*20)+'s';b.style.animationDelay=(-Math.random()*44)+'s';layer.appendChild(b)}
-      layer.style.setProperty('--rise',(sec.offsetHeight+140)+'px');
+      layer.style.setProperty('--rise',(sec.offsetHeight*1.15+200)+'px');
     });
-    addEventListener('resize',()=>{document.querySelectorAll('.bubbles').forEach(l=>{const s=l.parentElement;if(s)l.style.setProperty('--rise',(s.offsetHeight+140)+'px')})});
+    addEventListener('resize',()=>{document.querySelectorAll('.bubbles').forEach(l=>{const s=l.parentElement;if(s)l.style.setProperty('--rise',(s.offsetHeight*1.15+200)+'px')})});
   }
   if(hero&&!calm){
     const layer=hero.querySelector('.bubbles');if(layer){const hc=hero.querySelector('.hero-content');if(hc)hero.insertBefore(layer,hc)}
